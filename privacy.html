@@ -9,7 +9,7 @@
 <body>
 <header>
   <p class="name"><a href="./">Task Tracker</a></p>
-  <p class="tag">Privacy policy. Effective 30 November 2026.</p>
+  <p class="tag">Privacy policy. Effective 30 November 2026, revised the same day for version 0.6.0.</p>
 </header>
 
 <main>
@@ -20,7 +20,10 @@ data it handles, and in particular with data from your Google account.</p>
 <p>Your tasks, projects, notes and settings are kept in a database on your computer. There is no Task Tracker
 server: nothing is sent to the developer, and the developer cannot see your data. If you turn on sync between
 your own laptops, your changes are written, encrypted with a key that only you hold, into a folder you choose,
-such as a OneDrive folder. Mail is never written to that folder.</p>
+such as a OneDrive folder. Messages and their attachments are never written to that folder. What you decide
+about mail travels with your other changes, encrypted in the same way: a task you make from an email (its title is
+the email's subject, and it keeps the message's id), the senders, domains or Gmail labels you choose to leave out,
+the ids of messages you choose to forget, and which conversation you link to which project.</p>
 
 <h2>Google user data</h2>
 <p>If you connect a Gmail account, Task Tracker asks Google for permission to <strong>read</strong> it
@@ -29,7 +32,10 @@ turn messages into tasks, and to suggest which project a message or attachment b
 delete or change any message. A later version may ask, only if you switch the feature on, for permission to
 create drafts (<code>gmail.compose</code>); it will never send a message on your behalf.</p>
 <ul>
-  <li>Messages and attachments that Task Tracker downloads are stored on your computer only.</li>
+  <li>Messages and attachments that Task Tracker downloads are stored on your computer only, in a file of their
+    own that is not included in Task Tracker's backups or its sync folder. An attachment is downloaded only when you
+    open it or copy it to your incoming folder.</li>
+  <li>Messages are shown as plain text. Pictures, scripts and links inside a message are never loaded or run.</li>
   <li>They are not sold, not used for advertising, and not shared with anyone.</li>
   <li>They are not used to develop, improve or train any artificial intelligence or machine learning model.</li>
   <li>Your sign-in token is kept on your computer, encrypted by Windows for your user account.</li>
@@ -46,9 +52,12 @@ feature you asked for would be sent, and only to the provider you configured.</p
 
 <h2>Stopping and deleting</h2>
 <ul>
-  <li>Signing out of Gmail in Task Tracker's Settings revokes its access at once. You can also remove it at
-    <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-  <li>"Sign out and wipe" removes the downloaded mail and attachments from your computer.</li>
+  <li>Disconnecting Gmail in Task Tracker's Settings gives its access back to Google at once. You can also
+    remove it at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+  <li>Disconnecting with "Also remove the mail kept on this laptop" removes the downloaded mail, its search index
+    and its attachments from your computer.</li>
+  <li>You can choose senders, domains or Gmail labels to leave out, and forget a message or a conversation; it is
+    then removed and never downloaded again.</li>
   <li>Uninstalling Task Tracker and deleting its data folder removes everything it kept.</li>
 </ul>
 
