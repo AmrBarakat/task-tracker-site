@@ -9,7 +9,7 @@
 <body>
 <header>
   <p class="name"><a href="./">Task Tracker</a></p>
-  <p class="tag">Privacy policy. Effective 30 November 2026, revised the same day for version 0.6.0.</p>
+  <p class="tag">Privacy policy. Effective 30 November 2026, revised the same day for version 0.7.0 (Claude).</p>
 </header>
 
 <main>
@@ -36,7 +36,8 @@ create drafts (<code>gmail.compose</code>); it will never send a message on your
     own that is not included in Task Tracker's backups or its sync folder. An attachment is downloaded only when you
     open it or copy it to your incoming folder.</li>
   <li>Messages are shown as plain text. Pictures, scripts and links inside a message are never loaded or run.</li>
-  <li>They are not sold, not used for advertising, and not shared with anyone.</li>
+  <li>They are not sold, not used for advertising, and not shared with anyone, except with Claude if you turn
+    that on yourself (see <a href="#claude">Claude and AI</a>).</li>
   <li>They are not used to develop, improve or train any artificial intelligence or machine learning model.</li>
   <li>Your sign-in token is kept on your computer, encrypted by Windows for your user account.</li>
 </ul>
@@ -44,11 +45,25 @@ create drafts (<code>gmail.compose</code>); it will never send a message on your
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data
 Policy</a>, including the Limited Use requirements.</p>
 
-<h2>Optional AI features</h2>
-<p>Task Tracker does not send your mail to any AI service. If a later version offers AI features (for example,
-suggesting tasks from an email), they will be off until you switch them on and enter your own API key, and this
-policy will say which provider receives which text before that version is released. Only the text needed for the
-feature you asked for would be sent, and only to the provider you configured.</p>
+<h2 id="claude">Claude and AI</h2>
+<p>Task Tracker itself contains no AI and holds no AI key. Its assistant works by fixed rules on your computer and
+sends nothing anywhere.</p>
+<p>If you install Task Tracker's extension in Claude Desktop (Anthropic's app) and give it a token made in Task
+Tracker's Settings, Claude can read your tasks, projects and day plan through that extension while Task Tracker
+runs on your computer, and can propose new tasks or changes. Proposals wait for your approval in Task Tracker;
+nothing changes until you approve it.</p>
+<ul>
+  <li>What Claude reads goes to Anthropic under your own Claude account, and Anthropic's terms and privacy policy
+    apply to it. Task Tracker sends nothing to Anthropic itself: the extension reaches Task Tracker on your
+    computer through a local connection, not over the network.</li>
+  <li><strong>Mail.</strong> Claude can read your mail only if you turn on "Let Claude read my mail" in
+    Settings → Claude. It is off at first. While it is off, Claude sees how many mail threads a project has, but
+    no subject, sender or text. Turning it on sends Google user data to Anthropic whenever Claude reads a thread;
+    you start that, and you stop it by turning the switch off.</li>
+  <li>Before turning it on, check that your company allows it, and that your Claude account does not allow your
+    chats to be used to train AI models: Google user data must not be used to train such models.</li>
+  <li>Revoking the extension's token in Settings → Claude stops Claude from reaching Task Tracker at once.</li>
+</ul>
 
 <h2>Stopping and deleting</h2>
 <ul>
