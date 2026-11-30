@@ -9,7 +9,7 @@
 <body>
 <header>
   <p class="name"><a href="./">Task Tracker</a></p>
-  <p class="tag">Privacy policy. Effective 30 November 2026, revised the same day for version 0.7.0 (Claude).</p>
+  <p class="tag">Privacy policy. Effective 30 November 2026, revised the same day for version 0.8.0 (recommended replies).</p>
 </header>
 
 <main>
@@ -28,14 +28,16 @@ the ids of messages you choose to forget, and which conversation you link to whi
 <h2>Google user data</h2>
 <p>If you connect a Gmail account, Task Tracker asks Google for permission to <strong>read</strong> it
 (<code>gmail.readonly</code>). It uses that permission only to show you your mail inside the app, to help you
-turn messages into tasks, and to suggest which project a message or attachment belongs to. It does not send,
-delete or change any message. A later version may ask, only if you switch the feature on, for permission to
-create drafts (<code>gmail.compose</code>); it will never send a message on your behalf.</p>
+turn messages into tasks, to suggest which project a message or attachment belongs to, and to recommend replies
+that you can edit and copy into your own mail program. It does not send, delete or change any message, never
+creates drafts in Gmail, and will never ask for permission to write to your mailbox.</p>
 <ul>
   <li>Messages and attachments that Task Tracker downloads are stored on your computer only, in a file of their
     own that is not included in Task Tracker's backups or its sync folder. An attachment is downloaded only when you
     open it or copy it to your incoming folder.</li>
   <li>Messages are shown as plain text. Pictures, scripts and links inside a message are never loaded or run.</li>
+  <li>A recommended reply is kept with the message it answers, on your computer only, and leaves it only when you
+    copy it yourself.</li>
   <li>They are not sold, not used for advertising, and not shared with anyone, except with Claude if you turn
     that on yourself (see <a href="#claude">Claude and AI</a>).</li>
   <li>They are not used to develop, improve or train any artificial intelligence or machine learning model.</li>
