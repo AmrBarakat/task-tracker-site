@@ -9,7 +9,7 @@
 <body>
 <header>
   <p class="name"><a href="./">Task Tracker</a></p>
-  <p class="tag">Privacy policy. Effective 30 November 2026, revised on 1 December 2026 for version 1.1 (one computer, no sync; backups in a folder you choose) and again for version 1.2 (the Assistant's chat with Claude, and the daily assistant).</p>
+  <p class="tag">Privacy policy. Effective 30 November 2026, revised on 1 December 2026 for version 1.1 (one computer, no sync; backups in a folder you choose) again for version 1.2 (the Assistant's chat with Claude, and the daily assistant), and for version 1.3 (voice notes).</p>
 </header>
 
 <main>
@@ -28,6 +28,22 @@ are never in a backup.</p>
 <p>Reports and exports (a weekly report, tasks or figures as a spreadsheet file) are made on your computer and saved
 only where you choose in Windows' save dialog, or copied when you press Copy. Task Tracker sends them nowhere. A
 report or export holds task titles, people's names and project codes, never the text of an email.</p>
+
+<h2 id="voice">Voice notes (from version 1.3)</h2>
+<ul>
+  <li><strong>Recognised on your computer.</strong> A voice note is turned into text on your computer by whisper.cpp,
+    using OpenAI's Whisper speech model. No audio and no text is sent anywhere while it is recognised.</li>
+  <li><strong>The speech model</strong> (574 MB) is downloaded once, from Hugging Face (huggingface.co), when you press
+    <em>Download</em> in Settings; like any download, that shows Hugging Face your computer's network address. You can
+    instead give Task Tracker a copy you downloaded yourself. Either way it is checked before it is used.</li>
+  <li><strong>The microphone</strong> is used only while you record a note in the panel, and only for sound.</li>
+  <li><strong>What is kept.</strong> A note you record in the panel is kept in Task Tracker's data folder on your
+    computer until you delete the note. A recording you add, or that your phone saves to the folder you chose, is only
+    read, where it is: Task Tracker never moves, changes or deletes it. What was heard (the transcript) is kept in Task
+    Tracker's database, so it is in its snapshots and backups, like your tasks.</li>
+  <li><strong>Claude</strong> can read transcripts (not recordings) when you use the chat or Claude Desktop with Task
+    Tracker; what it reads goes to Anthropic as described under <a href="#claude">Claude and AI</a>.</li>
+</ul>
 
 <h2>Google user data</h2>
 <p>If you connect a Gmail account, Task Tracker asks Google for permission to <strong>read</strong> it
