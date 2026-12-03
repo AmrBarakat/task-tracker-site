@@ -9,7 +9,7 @@
 <body>
 <header>
   <p class="name"><a href="./">Task Tracker</a></p>
-  <p class="tag">Privacy policy. Effective 30 November 2026, revised on 1 December 2026 for version 1.1 (one computer, no sync; backups in a folder you choose), again for version 1.2 (the chat with Claude, and the daily assistant), for version 1.3 (voice notes), on 2 December 2026 for version 1.4 (Claude reads what is new every 30 minutes), and on 3 December 2026 for version 1.5 (no mail and no voice notes kept; Claude adds tasks itself and writes up what you type or say).</p>
+  <p class="tag">Privacy policy. Effective 30 November 2026, revised on 1 December 2026 for version 1.1 (one computer, no sync; backups in a folder you choose), again for version 1.2 (the chat with Claude, and the daily assistant), for version 1.3 (voice notes), on 2 December 2026 for version 1.4 (Claude reads what is new every 30 minutes), on 3 December 2026 for version 1.5 (no mail and no voice notes kept; Claude adds tasks itself and writes up what you type or say), and again on 3 December 2026 for version 1.6 (a reply drafted on request, keeping nothing; Claude learns from your corrections).</p>
 </header>
 
 <main>
@@ -24,7 +24,11 @@ your own such as a OneDrive folder. A backup holds what the database holds. Of y
 Claude made from an email (written by Claude, with its reason, and the id of the Gmail conversation so the task can
 open it in Gmail), the notes Claude added to your tasks about news in an email (in Claude's words), the senders, domains or Gmail labels you chose to leave out, and the ids of the messages already
 read, so that none is read twice (kept for 30 days after they are read). From version 1.5 no email, attachment or
-subject line is kept anywhere by Task Tracker.</p>
+subject line is kept anywhere by Task Tracker, and from version 1.6 neither is a reply Claude drafts for you.</p>
+<p>From version 1.6 the database also keeps, for 30 days, what Claude wrote in each task it added (its title, project,
+dates, priority and reason), and, when you remove such a task or change one of those, a short lesson saying what
+Claude wrote and what you made of it (see <a href="#lessons">Claude learns from your corrections</a>). A lesson holds
+Claude's words and yours, never the text of an email.</p>
 <p>Earlier versions kept more. When version 1.5 first starts, it deletes the file in which versions 0.6 to 1.4 kept
 your mail and its attachments, and clears the subject lines and one-line summaries that version 1.4 recorded about
 the emails Claude read. Copies of those subject lines and summaries can remain in the database's own record of
@@ -69,6 +73,8 @@ drafts in Gmail, and will never ask for permission to write to your mailbox.</p>
     computer. Task Tracker keeps only each message's id, so that it is not read twice, and on a task made from an
     email, the id of its Gmail conversation, so that the task can open it in Gmail.</li>
   <li>Opening an email from a task opens Gmail in your own browser; Task Tracker shows no mail itself.</li>
+  <li>From version 1.6, <em>Draft a reply</em> on a task made from an email fetches that one conversation from Gmail
+    when you press it, hands it to Claude to draft a reply (see <a href="#reply">below</a>), and keeps none of it.</li>
   <li>They are not sold, not used for advertising, and not shared with anyone, except with Anthropic's Claude when you
     turn that on yourself (see <a href="#claude">Claude and AI</a>).</li>
   <li>They are not used to develop, improve or train any artificial intelligence or machine learning model.</li>
@@ -129,6 +135,21 @@ all. Turning the switch off stops the runs at once.</p>
 <p>Before turning mail on, check that your company allows it, and that your Claude account does not allow your chats
 to be used to train AI models: Google user data must not be used to train such models.</p>
 
+<h3 id="reply">A reply drafted when you ask (from version 1.6)</h3>
+<p>On a task made from an email, <em>Draft a reply</em> fetches that Gmail conversation (its last six messages) at that
+moment, with "Let Claude read my mail" on, and gives it to Claude Code on your computer together with the task and
+the open tasks of its project. Claude Code sends this to Anthropic under your own Claude account to write the draft,
+with no tools, no command line or web access, and with its own record of the conversation turned off. The draft is
+shown in the task for you to edit and copy; you send the reply yourself from your own mail. Neither the email nor
+the draft is written to your computer, and Task Tracker never sends a message or makes a draft in Gmail.</p>
+
+<h3 id="lessons">Claude learns from your corrections (from version 1.6)</h3>
+<p>When you remove a task Claude added, or change its title, project, due date or priority, Task Tracker keeps a
+short lesson on your computer: what Claude wrote and what you made of it. The latest 20 lessons that still hold are
+given to Claude with every 30-minute reading and every write-up of what you type or say, so that it does not repeat
+the mistake. A lesson you undo, or a task you bring back, is not given. Settings → Claude lists every lesson, and
+<em>Forget</em> deletes one. Lessons are in the database, so in its backups, and never travel anywhere else.</p>
+
 <h3>Claude Desktop</h3>
 <p>If you install Task Tracker's extension in Claude Desktop and give it a token made in Task Tracker's Settings,
 Claude can read your tasks, projects and day plan through that extension while Task Tracker runs on your computer,
@@ -155,6 +176,7 @@ kept by Windows' key store on your computer.</p>
     computer.</li>
   <li>You can choose senders, domains or Gmail labels to leave out; their mail is never read.</li>
   <li>Any task Claude added can be removed from Today with one click, or deleted like any other task.</li>
+  <li>Any lesson Claude has learned from your corrections can be forgotten in Settings → Claude.</li>
   <li>Uninstalling Task Tracker and deleting its data folder removes everything it kept.</li>
 </ul>
 
