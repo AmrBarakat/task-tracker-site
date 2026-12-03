@@ -9,7 +9,7 @@
 <body>
 <header>
   <p class="name"><a href="./">Task Tracker</a></p>
-  <p class="tag">Privacy policy. Effective 30 November 2026, revised on 1 December 2026 for version 1.1 (one computer, no sync; backups in a folder you choose) again for version 1.2 (the Assistant's chat with Claude, and the daily assistant), for version 1.3 (voice notes), and on 2 December 2026 for version 1.4 (Claude reads what is new every 30 minutes).</p>
+  <p class="tag">Privacy policy. Effective 30 November 2026, revised on 1 December 2026 for version 1.1 (one computer, no sync; backups in a folder you choose), again for version 1.2 (the chat with Claude, and the daily assistant), for version 1.3 (voice notes), on 2 December 2026 for version 1.4 (Claude reads what is new every 30 minutes), and on 3 December 2026 for version 1.5 (no mail and no voice notes kept; Claude adds tasks itself and writes up what you type or say).</p>
 </header>
 
 <main>
@@ -19,49 +19,58 @@ data it handles, and in particular with data from your Google account.</p>
 <h2>Where your data is kept</h2>
 <p>Your tasks, projects, notes and settings are kept in a database on your computer. There is no Task Tracker
 server: nothing is sent to the developer, and the developer cannot see your data. Task Tracker runs on one
-computer: from version 1.1 it no longer syncs between laptops. Its backups (copies of the database) are kept on
-your computer and, if you choose one, in a folder of your own such as a OneDrive folder. A backup holds what the
-database holds, including what you decided about mail: a task you make from an email (its title is the email's
-subject, and it keeps the message's id), the senders, domains or Gmail labels you choose to leave out, the ids of
-messages you choose to forget, and which conversation you link to which project. From version 1.4 it also holds,
-for each email, voice note or document Claude read every 30 minutes, its subject or file name and Claude's one line
-about it. Messages and their attachments are never in a backup.</p>
+computer. Its backups (copies of the database) are kept on your computer and, if you choose one, in a folder of
+your own such as a OneDrive folder. A backup holds what the database holds. Of your mail that is only: the tasks
+Claude made from an email (written by Claude, with its reason, and the id of the Gmail conversation so the task can
+open it in Gmail), the senders, domains or Gmail labels you chose to leave out, and the ids of the messages already
+read, so that none is read twice (kept for 30 days after they are read). From version 1.5 no email, attachment or
+subject line is kept anywhere by Task Tracker.</p>
+<p>Earlier versions kept more. When version 1.5 first starts, it deletes the file in which versions 0.6 to 1.4 kept
+your mail and its attachments, and clears the subject lines and one-line summaries that version 1.4 recorded about
+the emails Claude read. Copies of those subject lines and summaries can remain in the database's own record of
+changes, which Task Tracker needs to undo and to show a task's history, and in backups made before the upgrade.</p>
 <p>Reports and exports (a weekly report, tasks or figures as a spreadsheet file) are made on your computer and saved
 only where you choose in Windows' save dialog, or copied when you press Copy. Task Tracker sends them nowhere. A
-report or export holds task titles, people's names and project codes, never the text of an email.</p>
+report or export holds task titles and project codes, never the text of an email.</p>
+
+<h2 id="typed">What you type or say (from version 1.5)</h2>
+<p>When Claude Code (Anthropic's program) is installed and signed in on your computer, what you type in Task
+Tracker's add boxes, paste there or into the quick box (Ctrl+Alt+N), and the text of what you record, is sent to
+Claude Code, which rewrites it and divides it into tasks. With it go today's date and your projects' codes and
+names, so that Claude can tell which project a task belongs to. It goes to Anthropic under your own Claude account,
+as for the chat below, and counts towards your Claude plan; Claude is given no tools, and Task Tracker asks Claude
+Code to keep no record of these runs. Without Claude Code, or if it cannot answer, the text is added as you typed it
+and nothing is sent.</p>
 
 <h2 id="voice">Voice notes (from version 1.3)</h2>
 <ul>
-  <li><strong>Recognised on your computer.</strong> A voice note is turned into text on your computer by whisper.cpp,
-    using OpenAI's Whisper speech model. No audio and no text is sent anywhere while it is recognised.</li>
+  <li><strong>Recognised on your computer.</strong> A recording is turned into text on your computer by whisper.cpp,
+    using OpenAI's Whisper speech model. No audio is sent anywhere. The text is then written up into tasks as
+    described above.</li>
   <li><strong>The speech model</strong> (574 MB) is downloaded once, from Hugging Face (huggingface.co), when you press
     <em>Download</em> in Settings; like any download, that shows Hugging Face your computer's network address. You can
     instead give Task Tracker a copy you downloaded yourself. Either way it is checked before it is used.</li>
-  <li><strong>The microphone</strong> is used only while you record a note in the panel, and only for sound.</li>
-  <li><strong>What is kept.</strong> A note you record in the panel is kept in Task Tracker's data folder on your
-    computer until you delete the note. A recording you add, or that your phone saves to the folder you chose, is only
-    read, where it is: Task Tracker never moves, changes or deletes it. What was heard (the transcript) is kept in Task
-    Tracker's database, so it is in its snapshots and backups, like your tasks.</li>
-  <li><strong>Claude</strong> can read transcripts (not recordings) when you use the chat or Claude Desktop with Task
-    Tracker, and, only if you turn on "Your voice notes" in Settings → Claude, at the 30-minute reading; what it
-    reads goes to Anthropic as described under <a href="#claude">Claude and AI</a>.</li>
+  <li><strong>The microphone</strong> is used only while you record in the panel, and only for sound.</li>
+  <li><strong>Nothing of a recording is kept</strong> (from version 1.5). Once its tasks are made, a recording made in
+    the panel is deleted, and its text is not kept. A recording you add, or that your phone saves to the folder you
+    chose, is only read, where it is: Task Tracker never moves, changes or deletes it, and keeps only a fingerprint
+    of the file so that it is read once.</li>
 </ul>
 
 <h2>Google user data</h2>
 <p>If you connect a Gmail account, Task Tracker asks Google for permission to <strong>read</strong> it
-(<code>gmail.readonly</code>). It uses that permission only to show you your mail inside the app, to help you
-turn messages into tasks, to suggest which project a message or attachment belongs to, and to recommend replies
-that you can edit and copy into your own mail program. It does not send, delete or change any message, never
-creates drafts in Gmail, and will never ask for permission to write to your mailbox.</p>
+(<code>gmail.readonly</code>). It uses that permission only to read the mail that has arrived since its last
+reading, for Claude to find what needs you and add it to your tasks (see <a href="#reading">below</a>), and to check
+how your forwarded mail arrives when you ask it to. It does not send, delete or change any message, never creates
+drafts in Gmail, and will never ask for permission to write to your mailbox.</p>
 <ul>
-  <li>Messages and attachments that Task Tracker downloads are stored on your computer only, in a file of their
-    own that is not included in Task Tracker's backups. An attachment is downloaded only when you
-    open it or copy it to your incoming folder.</li>
-  <li>Messages are shown as plain text. Pictures, scripts and links inside a message are never loaded or run.</li>
-  <li>A recommended reply is kept with the message it answers, on your computer only, and leaves it only when you
-    copy it yourself.</li>
-  <li>They are not sold, not used for advertising, and not shared with anyone, except with Claude if you turn
-    that on yourself (see <a href="#claude">Claude and AI</a>).</li>
+  <li>Mail is read only while "Let Claude read my mail" is on in Settings → Claude (it is off at first), and is held
+    in memory only for the run that reads it. Messages, attachments and subject lines are not stored on your
+    computer. Task Tracker keeps only each message's id, so that it is not read twice, and on a task made from an
+    email, the id of its Gmail conversation, so that the task can open it in Gmail.</li>
+  <li>Opening an email from a task opens Gmail in your own browser; Task Tracker shows no mail itself.</li>
+  <li>They are not sold, not used for advertising, and not shared with anyone, except with Anthropic's Claude when you
+    turn that on yourself (see <a href="#claude">Claude and AI</a>).</li>
   <li>They are not used to develop, improve or train any artificial intelligence or machine learning model.</li>
   <li>Your sign-in token is kept on your computer, encrypted by Windows for your user account.</li>
 </ul>
@@ -70,20 +79,20 @@ creates drafts in Gmail, and will never ask for permission to write to your mail
 Policy</a>, including the Limited Use requirements.</p>
 
 <h2 id="claude">Claude and AI</h2>
-<p>Task Tracker itself contains no AI and holds no AI key. The Assistant's quick commands work by fixed rules on
-your computer and send nothing anywhere.</p>
+<p>Task Tracker itself contains no AI and holds no AI key. Claude works through Claude Code or Claude Desktop, both
+Anthropic's programs, signed in to your own Claude account; everything they read goes to Anthropic under that account,
+and Anthropic's terms and privacy policy apply to it. You choose the model they use in Settings → Claude (or leave
+it to Claude Code); every run uses it.</p>
+
 <h3>The chat with Claude, and the daily assistant (from version 1.2)</h3>
-<p>If Claude Code (Anthropic's program) is installed and signed in on your computer, the Assistant's chat runs it
-when you send a message, and the daily assistant runs it on working days if you turn that on in Settings (it is
-off at first). Task Tracker gives Claude Code only Task Tracker's own tools: Claude can read your tasks, projects,
-people and day plan, and propose changes, which wait for you to confirm. It is not given a command line, web access,
-or tools that change files.</p>
+<p>The chat opens from the <em>Ask Claude</em> button. When you send a message, and on working days for the daily
+assistant if you turn it on in Settings (it is off at first), Task Tracker runs Claude Code with Task Tracker's own
+tools only: Claude can read your tasks, projects and day plan, and what the 30-minute reading found. A change you ask
+for in the chat is made at once, marked as Claude's with its reason, and can be undone; in the daily assistant's
+runs, which nobody watches, Claude only adds notes to tasks. Claude is not given a command line, web access, or tools
+that change files.</p>
 <ul>
-  <li>Your message, and what Claude reads through Task Tracker's tools to answer it, go to Anthropic under your own
-    Claude account, and Anthropic's terms and privacy policy apply to them. Task Tracker uses your sign-in to Claude
-    Code; it holds no key of its own.</li>
-  <li><strong>Mail</strong> follows the same switch as below: while "Let Claude read my mail" is off, the chat sees
-    no subject, sender or text.</li>
+  <li>Your message, and what Claude reads through Task Tracker's tools to answer it, go to Anthropic as above.</li>
   <li><strong>Your projects folder.</strong> If you have set a projects folder in Settings, Claude can read and
     search the files in it during a chat, and what it reads goes to Anthropic in the same way. It cannot change,
     move or delete them.</li>
@@ -94,62 +103,58 @@ or tools that change files.</p>
     be continued; by Claude Code's default it deletes these after 30 days. Clearing the chat in Task Tracker does not
     delete Claude Code's record.</li>
 </ul>
+
 <h3 id="reading">Claude reads what is new every 30 minutes (from version 1.4)</h3>
 <p>If Claude Code is installed and signed in on your computer, and "Read what is new every 30 minutes" is on in
 Settings → Claude, Task Tracker runs Claude Code about every 30 minutes while Task Tracker is open. It sends Claude
 what has arrived since the last run, but only the kinds you allow there:</p>
 <ul>
-  <li><strong>Mail</strong>, only while "Let Claude read my mail" is on: for each new conversation, its subject, the
-    senders and recipients, the dates, and the text of its last three messages (each cut to 3,000 characters).
-    Mail from automatic senders (no-reply addresses and the like) is left out.</li>
-  <li><strong>Voice notes</strong>, only while "Your voice notes" is on (it is off at first): the recognised text,
-    never the recording.</li>
+  <li><strong>Mail</strong>, only while "Let Claude read my mail" is on: for each conversation with new mail, read
+    from Gmail for that run, its subject, the senders and recipients, the dates, and the text of its last three
+    messages (each cut to 3,000 characters). Mail from automatic senders (no-reply addresses and the like), and mail
+    you chose to leave out, is not sent.</li>
   <li><strong>Project documents</strong>, only while "New and changed documents in your projects folder" is on (it
     is off at first): the names, sizes and dates of new or changed files in your projects folder, which Claude may
     then open and read. It cannot change, move or delete them.</li>
   <li>With them, so that Claude can tell news about a task from a new task: your open tasks' titles, numbers, dates
-    and projects, your projects' codes and names, the names of the people you keep, and your own name and mail
-    addresses.</li>
+    and projects, your projects' codes and names, and your own name and mail addresses.</li>
 </ul>
-<p>At most 12 things are sent in one run. Claude answers only what each one is (a task, a reply to make, a change
-to a task, or nothing) and why; each answer becomes a proposal in Approvals, and nothing changes until you approve
-it. Claude is given no Task Tracker tools and no command line or web access in these runs. What is sent goes to
-Anthropic under your own Claude account, as for the chat, and counts towards your Claude plan; Task Tracker asks
-Claude Code to keep no record of these runs. When nothing new has arrived, Claude is not run at all. Turning the
-switch off stops the runs at once.</p>
+<p>At most 12 things are sent in one run. Claude answers only what each one is (a task, a reply to make, news about
+a task you have, or nothing) and why, and the answer is carried out at once: new tasks are added, marked as Claude's
+with its reason and listed on Today, where one click removes them; news about a task you already have is added to it
+as a note, never as a change to its dates or status. Moving a file into a project folder is the one thing that still
+waits for you (<em>File this?</em>). Claude is given no Task Tracker tools and no command line or web access in these
+runs; Task Tracker asks Claude Code to keep no record of them. When nothing new has arrived, Claude is not run at
+all. Turning the switch off stops the runs at once.</p>
+<p>Before turning mail on, check that your company allows it, and that your Claude account does not allow your chats
+to be used to train AI models: Google user data must not be used to train such models.</p>
+
 <h3>Claude Desktop</h3>
-<p>If you install Task Tracker's extension in Claude Desktop (Anthropic's app) and give it a token made in Task
-Tracker's Settings, Claude can read your tasks, projects and day plan through that extension while Task Tracker
-runs on your computer, and can propose new tasks or changes. Proposals wait for your approval in Task Tracker;
-nothing changes until you approve it.</p>
+<p>If you install Task Tracker's extension in Claude Desktop and give it a token made in Task Tracker's Settings,
+Claude can read your tasks, projects and day plan through that extension while Task Tracker runs on your computer,
+and can add or change tasks when you ask it to; each change is marked as Claude's and can be undone. No mail is kept
+in Task Tracker, so Claude Desktop cannot read mail through it.</p>
 <ul>
-  <li>What Claude reads goes to Anthropic under your own Claude account, and Anthropic's terms and privacy policy
-    apply to it. Task Tracker sends nothing to Anthropic itself: the extension reaches Task Tracker on your
-    computer through a local connection, not over the network.</li>
-  <li><strong>Mail.</strong> Claude can read your mail only if you turn on "Let Claude read my mail" in
-    Settings → Claude. It is off at first. While it is off, Claude sees how many mail threads a project has, but
-    no subject, sender or text. Turning it on sends Google user data to Anthropic whenever Claude reads a thread;
-    you start that, and you stop it by turning the switch off.</li>
-  <li>Before turning it on, check that your company allows it, and that your Claude account does not allow your
-    chats to be used to train AI models: Google user data must not be used to train such models.</li>
+  <li>Task Tracker sends nothing to Anthropic itself: the extension reaches Task Tracker on your computer through a
+    local connection, not over the network.</li>
   <li>Revoking the extension's token in Settings → Claude stops Claude from reaching Task Tracker at once.</li>
 </ul>
 
 <h2>Vektor</h2>
 <p>If you connect Task Tracker to Vektor (your company's project app, on its own host) in Settings → Vektor, Task
 Tracker reads your linked projects' state there, and sends Vektor what you choose to propose: a task's title,
-due date and priority, or its status. A task made from an email carries that email's subject as its title. Nothing
-is sent to Vektor until you press Propose, and Vektor changes nothing until a person confirms it there. Your Vektor
-token is kept by Windows' key store on your computer.</p>
+due date and priority, or its status. A task's title may have been written by Claude from an email. Nothing is sent
+to Vektor until you press Propose, and Vektor changes nothing until a person confirms it there. Your Vektor token is
+kept by Windows' key store on your computer.</p>
 
 <h2>Stopping and deleting</h2>
 <ul>
   <li>Disconnecting Gmail in Task Tracker's Settings gives its access back to Google at once. You can also
     remove it at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-  <li>Disconnecting with "Also remove the mail kept on this laptop" removes the downloaded mail, its search index
-    and its attachments from your computer.</li>
-  <li>You can choose senders, domains or Gmail labels to leave out, and forget a message or a conversation; it is
-    then removed and never downloaded again.</li>
+  <li>Disconnecting with "Also forget which emails Claude has already read" removes the message ids kept on your
+    computer.</li>
+  <li>You can choose senders, domains or Gmail labels to leave out; their mail is never read.</li>
+  <li>Any task Claude added can be removed from Today with one click, or deleted like any other task.</li>
   <li>Uninstalling Task Tracker and deleting its data folder removes everything it kept.</li>
 </ul>
 
